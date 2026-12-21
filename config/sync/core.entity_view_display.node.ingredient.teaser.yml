@@ -16,7 +16,7 @@ dependencies:
     - field.field.node.ingredient.field_unit_g
     - node.type.ingredient
   module:
-    - text
+    - text_with_summary
     - user
 id: node.ingredient.teaser
 targetEntityType: node

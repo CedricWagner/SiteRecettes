@@ -19,7 +19,7 @@ dependencies:
     - field_group
     - path
     - svg_image
-    - text
+    - text_with_summary
 third_party_settings:
   field_group:
     group_units:

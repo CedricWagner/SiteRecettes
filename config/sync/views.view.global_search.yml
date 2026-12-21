@@ -106,6 +106,7 @@ display:
         type: mini
         options:
           offset: 0
+          pagination_heading_level: h4
           items_per_page: 9
           total_pages: null
           id: 0
@@ -120,7 +121,6 @@ display:
             items_per_page_options_all_label: '- Tout -'
             offset: false
             offset_label: Décalage
-          pagination_heading_level: h4
       exposed_form:
         type: basic
         options:
@@ -273,6 +273,8 @@ display:
             min_placeholder: ''
             max_placeholder: ''
             placeholder: ''
+            min_label: Min
+            max_label: Max
           is_grouped: false
           group_info:
             label: 'Catégories » Terme de taxonomie » Identifiant universel unique (UUID)'
@@ -336,6 +338,7 @@ display:
       tags:
         - 'config:field.storage.node.body'
         - 'config:search_api.index.full_search'
+        - 'search_api_list:full_search'
   page_1:
     id: page_1
     display_title: Page
@@ -355,6 +358,7 @@ display:
       tags:
         - 'config:field.storage.node.body'
         - 'config:search_api.index.full_search'
+        - 'search_api_list:full_search'
   rest_export_1:
     id: rest_export_1
     display_title: 'Export REST'
@@ -608,3 +612,4 @@ display:
         - 'config:field.storage.node.field_image'
         - 'config:field.storage.node.field_path'
         - 'config:search_api.index.full_search'
+        - 'search_api_list:full_search'
