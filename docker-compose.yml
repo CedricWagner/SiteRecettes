@@ -284,14 +284,17 @@ services:
 #    - "--whitelisted-ips="
 
   traefik:
-    image: traefik:v2.0
+    image: traefik:v3.6
     container_name: "${PROJECT_NAME}_traefik"
-    command: --api.insecure=true --providers.docker
+    # Docker Desktop >= 4.92 (WSL2) : le bind mount de /var/run/docker.sock est cassé
+    # (ENXIO) dans les conteneurs. On passe par le relais TCP exposé par la distro WSL
+    # (systemd user: docker-sock-relay) joignable via host.docker.internal:2375.
+    command: --api.insecure=true --providers.docker --providers.docker.endpoint=tcp://host.docker.internal:2375
+    environment:
+      - DOCKER_HOST=tcp://host.docker.internal:2375
     ports:
     - "${PROJECT_PORT}:80"
     - '8080:8080' # Dashboard
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
 
 #x-mutagen:
 #  sync:
